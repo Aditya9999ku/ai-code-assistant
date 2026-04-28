@@ -1,0 +1,301 @@
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+main {
+  height: 100%;
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+main .left,
+main .right {
+  height: 100%;
+  width: 50%;
+  overflow: auto;
+}
+
+main .left {
+  background-color: #000000;
+  color: #f0f6fc;
+  border-radius: 0.7rem;
+  position: relative;
+}
+
+.code-container {
+  height: 100%;
+  width: 100%;
+  border: 1px solid #334155;
+  border-radius: 0.7rem;
+  overflow: auto;
+  background-color: #000000;
+}
+
+.code-container textarea,
+.code-container pre {
+  overflow: auto !important;
+  outline: none;
+}
+
+.button-box {
+  position: absolute;
+  bottom: 1rem;
+  right: 2rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: end;
+  align-items: center;
+}
+
+main .left .language {
+  color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 0.7rem;
+}
+main .left .language select {
+  background-color: rgb(43, 43, 43);
+  outline: none;
+  padding: 0.5rem 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  border-radius: 0.7rem;
+}
+
+
+main .left .review {
+  background-color: #2f8d46;
+  color: #ffffff;
+  padding: 0.5rem 2rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 0.7rem;
+}
+
+main .left .voice-btn {
+  background-color: #6366f1;
+  color: #ffffff;
+  padding: 0.5rem 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 0.7rem;
+  transition: all 0.3s ease;
+}
+
+main .left .voice-btn:hover {
+  background-color: #4f46e5;
+}
+
+main .left .voice-btn.listening {
+  background-color: #ef4444;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+main .right {
+  background-color: #343434;
+  padding: 1rem 2rem;
+  font-size: 1rem;
+}
+
+/* Mark down beautify */
+
+.markdown-body {
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.7;
+  color: #e6edf3;
+  background-color: #0d1117;
+  padding: 16px 20px;
+  border-radius: 10px;
+  font-size: 15px;
+
+  /* 🔥 FIX */
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Paragraphs & lists */
+.markdown-body p,
+.markdown-body li {
+  white-space: pre-wrap;
+  margin: 12px 0;
+  line-height: 1.8;
+}
+
+/* Add spacing between paragraphs */
+.markdown-body p + p {
+  margin-top: 20px;
+}
+
+/* Code blocks */
+.markdown-body pre {
+  background: #161b22;
+  padding: 16px;
+  border-radius: 12px;
+  overflow: auto;
+  max-height: 70vh;
+  white-space: pre-wrap;
+  word-break: break-all;
+  margin: 20px 0;
+  box-sizing: border-box;
+  line-height: 1.6;
+}
+
+/* Inline code */
+.markdown-body code {
+  background: #161b22;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.95em;
+  color: #ff7b72;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+/* Headings spacing */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  margin-top: 24px;
+  margin-bottom: 12px;
+  color: #58a6ff;
+}
+
+/* Lists spacing */
+.markdown-body ul,
+.markdown-body ol {
+  margin: 12px 0;
+  padding-left: 24px;
+}
+
+.markdown-body li {
+  margin: 8px 0;
+}
+
+
+/* Code blocks */
+.markdown-body pre {
+  background: #161b22;
+  padding: 14px;
+  border-radius: 12px;
+
+  /* Force scrollbars */
+  overflow: auto;
+  max-height: 70vh; 
+  white-space: pre; 
+  margin: 16px 0;
+  box-sizing: border-box; 
+  position: relative;
+}
+
+/* Wrap code inside a scrollable div for top scrollbar */
+.markdown-body pre > code {
+  display: block;
+  background: none;
+  padding: 0;
+  color: inherit;
+  overflow: auto;
+}
+
+
+/* Blockquotes (great for warnings / notes) */
+.markdown-body blockquote {
+  border-left: 4px solid #58a6ff;
+  background: #0b2a4a;
+  padding: 10px 14px;
+  margin: 14px 0;
+  color: #c9d1d9;
+}
+
+/* Strong text */
+.markdown-body strong {
+  color: #ffa657;
+}
+
+/* Horizontal rule */
+.markdown-body hr {
+  border: none;
+  border-top: 1px solid #30363d;
+  margin: 24px 0;
+}
+
+
+
+/* scroll wheel */
+
+/* Total scrollbar width */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+/* The draggable part of the scrollbar */
+::-webkit-scrollbar-thumb {
+  background-color: #616161; /* color of the thumb */
+  border-radius: 6px;        /* rounded corners */
+}
+
+/* Track behind the thumb */
+::-webkit-scrollbar-track {
+  background: none;
+}
+
+/* Optional: scrollbar when hovering */
+::-webkit-scrollbar-thumb:hover {
+  background-color: #4b4b4b;
+}
+
+/* Loading Animation */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 300px;
+  gap: 1.5rem;
+}
+
+.loading-container p {
+  color: #8b949e;
+  font-size: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.loader {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #21262d;
+  border-bottom-color: #58a6ff;
+  border-radius: 50%;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
